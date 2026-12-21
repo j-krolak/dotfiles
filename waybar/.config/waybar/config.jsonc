@@ -5,7 +5,7 @@
 
   "modules-left": ["privacy", "custom/recording", "group/network"],
   "modules-center": ["group/taskbar"],
-  "modules-right": ["wireplumber", "battery", "group/clock", "tray"],
+  "modules-right": ["group/hardware", "group/resources", "backlight", "group/audio", "pulseaudio#mic", "battery", "group/clock", "tray"],
 
   "privacy": {
     "icon-size": 14,
@@ -39,6 +39,48 @@
   },
 
   "hyprland/window": { "max-length": 120 },
+  "group/hardware": {
+    "orientation": "horizontal",
+    "modules": ["cpu", "temperature"],
+    "drawer": { "transition-left-to-right": false }
+  },
+  "group/resources": {
+    "orientation": "horizontal",
+    "modules": ["memory", "disk"],
+    "drawer": { "transition-left-to-right": false }
+  },
+  "group/audio": {
+    "orientation": "horizontal",
+    "modules": ["wireplumber", "bluetooth"],
+    "drawer": { "transition-left-to-right": false }
+  },
+  "memory": { "interval": 10, "format": "MEM {used:0.1f}G" },
+  "disk": { "interval": 300, "format": "SSD {percentage_used}%", "paths": ["/"] },
+  "backlight": { "device": "intel_backlight", "format": "BRT {percent}%" },
+  "bluetooth": {
+    "format": "BT",
+    "format-disabled": "BT OFF",
+    "format-connected": "BT {num_connections}",
+    "tooltip-format-connected": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}"
+  },
+  "cpu": {
+    "interval": 2,
+    "format": "CPU {usage}%",
+    "states": { "warning": 70, "critical": 90 }
+  },
+  "temperature": {
+    "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+    "input-filename": "temp1_input",
+    "critical-threshold": 80,
+    "format": "{temperatureC}°C"
+  },
+  "pulseaudio#mic": {
+    "format": "{format_source}",
+    "format-source": "MIC {volume}%",
+    "format-source-muted": "MIC MUTE",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+  },
   "wireplumber": { "format": "VOL {volume}%", "format-muted": "MUTE" },
   "group/network": {
     "orientation": "horizontal",
@@ -54,7 +96,11 @@
   "network#stats": {
     "format": "DWN {bandwidthDownBytes} <span color='#7a85a6'>{bandwidthUpBytes}</span>"
   },
-  "battery": { "format": "BAT {capacity}%", "format-charging": "CHG {capacity}%" },
+  "battery": {
+    "format": "BAT {capacity}%",
+    "format-charging": "CHG {capacity}%",
+    "states": { "warning": 20, "critical": 10 }
+  },
   "group/clock": {
     "orientation": "horizontal",
     "modules": ["clock#time", "clock#date"],

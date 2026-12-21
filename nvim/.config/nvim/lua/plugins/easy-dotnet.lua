@@ -1,6 +1,9 @@
 return {
 	"GustavEikaas/easy-dotnet.nvim",
 	ft = { "cs", "fsharp" },
+	keys = {
+		{ "<leader>T", "<cmd>Dotnet testrunner<cr>", desc = "Toggle .NET test runner" },
+	},
 	dependencies = { "nvim-lua/plenary.nvim", "mfussenegger/nvim-dap", "folke/snacks.nvim" },
 	config = function()
 		local dotnet = require("easy-dotnet")

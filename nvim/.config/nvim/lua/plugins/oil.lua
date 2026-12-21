@@ -25,7 +25,7 @@ return {
       },
     },
     float = {
-      border = "rounded",
+      border = "single",
     },
     columns = { "icon", "permissions" },
     default_file_explorer = true,

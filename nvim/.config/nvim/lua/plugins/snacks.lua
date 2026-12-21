@@ -41,7 +41,7 @@ return {
 			},
 			float_term = {
 				position = "float",
-				border = "rounded",
+				border = "single",
 				-- the dimmed backdrop renders as an offset grey block under tmux
 				backdrop = false,
 				width = 0.85,

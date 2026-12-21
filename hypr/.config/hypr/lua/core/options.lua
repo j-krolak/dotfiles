@@ -18,7 +18,7 @@ hl.config({
   },
 
   decoration = {
-    inactive_opacity = 0.9,
+    inactive_opacity = 0.7,
     rounding         = 0,
     blur             = {
       enabled = true,

@@ -21,11 +21,22 @@ window#waybar {
   color: #05060a;
   background: #e05a6a;
 }
-#battery.critical {
-  color: #e05a6a;
-}
+
 #clock {
   color: #e8f0f8;
+}
+#cpu.warning,
+#battery.warning {
+  color: #e0a868;
+}
+#cpu.critical,
+#temperature.critical,
+#battery.critical,
+#pulseaudio.source-muted {
+  color: #e05a6a;
+}
+#battery.charging {
+  color: #48b878;
 }
 
 /* Spacing */
@@ -35,7 +46,14 @@ window#waybar {
 #workspaces button label {
   font-size: 14px;
 }
+#cpu,
+#temperature,
+#memory,
+#disk,
+#backlight,
+#bluetooth,
 #wireplumber,
+#pulseaudio,
 #network,
 #battery,
 #clock,

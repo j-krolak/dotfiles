@@ -4,7 +4,7 @@ vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { desc = "Rename symbol" }
 vim.diagnostic.config({
   virtual_text = true,
   severity_sort = true,
-  float = { border = "rounded", source = true },
+  float = { border = "single", source = true },
   -- Applies to every jump, including the built-in ]d / [d.
   jump = {
     on_jump = function(diagnostic)
@@ -47,3 +47,8 @@ for _, k in ipairs({ "h", "j", "k", "l" }) do
 end
 
 vim.keymap.set("n", "tc", "<cmd>tabclose<CR>", { desc = "Close tab" })
+
+vim.keymap.set("n", "<Tab>", "<cmd>tabnext<CR>", { desc = "Next tab" })
+vim.keymap.set("n", "<S-Tab>", "<cmd>tabprevious<CR>", { desc = "Previous tab" })
+-- <Tab> and <C-i> share a keycode unless mapped separately; this keeps jumplist forward working
+vim.keymap.set("n", "<C-i>", "<C-i>")
