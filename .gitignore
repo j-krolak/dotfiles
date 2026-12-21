@@ -23,7 +23,5 @@ fish/.config/fish/fish_variables
 # Plugin managers clone these themselves
 tmux/.config/tmux/plugins/
 
-# Wallpapers: large binaries, mostly stock images of unclear license.
-# Directory is kept so the quickshell picker has somewhere to scan.
-quickshell/.config/quickshell/wallpapers/*
-!quickshell/.config/quickshell/wallpapers/.gitkeep
+
+hypr/.config/hypr/wallpaper.jpg
