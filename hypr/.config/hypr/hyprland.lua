@@ -9,8 +9,6 @@ require("lua.core.input")
 require("lua.core.options")
 require("lua.core.animations")
 require("lua.core.zoom")
-require("lua.core.minimal")
-require("lua.core.presenting")
 
 require("lua.keymaps.loader")
 

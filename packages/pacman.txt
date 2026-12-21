@@ -86,7 +86,6 @@ qbittorrent
 qt5-wayland
 qt6ct
 qt6-wayland
-quickshell
 rider
 rofi
 rofi-calc
@@ -109,10 +108,12 @@ ttf-meslo-nerd
 uv
 vim
 visual-studio-code-bin
+waybar
 wayscriber-bin
 wf-recorder
 wireplumber
 wl-clipboard
+wlsunset
 xdg-desktop-portal-hyprland
 ydotool
 yt-dlp-git

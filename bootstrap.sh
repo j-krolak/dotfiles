@@ -9,7 +9,7 @@ command -v paru >/dev/null && paru -S --needed - < packages/aur.txt
 [ -d ~/.tmux/plugins/tpm ] || git clone --depth=1 https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 
 stow --restow --target="$HOME" anki claude fastfetch fish herdr hypr kitty nvim \
-	quickshell rofi scripts tmux yazi
+	rofi waybar mako scripts tmux yazi
 
 # voxtype/wayscriber/hyprpolkitagent left out: autostart.lua starts them, and
 # their units want graphical-session.target, never reached without uwsm.

@@ -4,46 +4,26 @@ hl.config({
   },
 
   general = {
-    gaps_in       = 5,
-    gaps_out      = 10,
-    border_size   = 0,
+    gaps_in       = 0,
+    gaps_out      = 0,
+    border_size   = 1,
 
     layout        = "dwindle",
     allow_tearing = false,
 
     col           = {
-      active_border   = "rgb(3994bc)",
-      inactive_border = "rgba(00000000)",
+      active_border   = "rgb(2b344d)",
+      inactive_border = "rgb(232426)",
     },
   },
 
   decoration = {
-    inactive_opacity = 1,
-    rounding         = 12,
-    rounding_power   = 4,
-    dim_inactive     = true,
-    dim_strength     = 0.06,
-    shadow           = {
-      enabled          = true,
-      inactive_enabled = false,
-      range            = 35,
-      render_power     = 3,
-      offset           = { 0, 9 },
-      color            = "rgba(3994bc0b)",
-      color_inactive   = "rgba(00000040)",
-    },
-    wobble           = {
-      enabled = true,
-    },
+    inactive_opacity = 0.9,
+    rounding         = 0,
     blur             = {
-      enabled           = true,
-      size              = 2,
-      passes            = 2,
-      vibrancy          = 0.2,
-      noise             = 0.02,
-      brightness        = 1.0,
-      new_optimizations = true,
-      ignore_opacity    = true,
+      enabled = true,
+      size    = 2,
+      passes  = 2,
     },
   },
 

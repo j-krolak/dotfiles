@@ -1,0 +1,89 @@
+{
+  "layer": "top",
+  "position": "top",
+  "reload_style_on_change": true,
+
+  "modules-left": ["privacy", "custom/recording", "group/network"],
+  "modules-center": ["group/taskbar"],
+  "modules-right": ["wireplumber", "battery", "group/clock", "tray"],
+
+  "privacy": {
+    "icon-size": 14,
+    "icon-spacing": 6,
+    "modules": [
+      { "type": "screenshare", "tooltip": true },
+      { "type": "audio-in", "tooltip": true }
+    ]
+  },
+
+  "custom/recording": {
+    "format": "{}",
+    "exec": "echo REC",
+    "exec-if": "pgrep -x wf-recorder",
+    "interval": 1,
+    "on-click": "~/.config/hypr/scripts/stop_recording.sh"
+  },
+
+  "group/taskbar": {
+    "orientation": "horizontal",
+    "modules": ["hyprland/window", "hyprland/workspaces"],
+    "drawer": { "transition-left-to-right": true }
+  },
+
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "format-icons": {
+      "1": "α", "2": "β", "3": "γ", "4": "δ", "5": "ε",
+      "6": "ζ", "7": "η", "8": "θ", "9": "ι", "10": "κ"
+    }
+  },
+
+  "hyprland/window": { "max-length": 120 },
+  "wireplumber": { "format": "VOL {volume}%", "format-muted": "MUTE" },
+  "group/network": {
+    "orientation": "horizontal",
+    "modules": ["network#connection", "network#stats"],
+    "drawer": { "transition-left-to-right": true }
+  },
+  "network#connection": {
+    "format-wifi": "{essid} <span color='#7a85a6'>{ipaddr}/{cidr}</span>",
+    "format-ethernet": "ETH {ipaddr}/<span color='#7a85a6'>{cidr}</span>",
+    "format-disconnected": "OFF",
+    "tooltip-format": "{ifname} via {gwaddr}"
+  },
+  "network#stats": {
+    "format": "DWN {bandwidthDownBytes} <span color='#7a85a6'>{bandwidthUpBytes}</span>"
+  },
+  "battery": { "format": "BAT {capacity}%", "format-charging": "CHG {capacity}%" },
+  "group/clock": {
+    "orientation": "horizontal",
+    "modules": ["clock#time", "clock#date"],
+    "drawer": { "transition-left-to-right": false }
+  },
+  "clock#time": {
+    "interval": 60,
+    "format": "{0:%H:%M} <span color='#7a85a6'>{0:%Z}</span>",
+    "timezones": ["", "Etc/UTC", "America/New_York", "Asia/Tokyo"],
+    "tooltip-format": "{tz_list}",
+    "actions": { "on-scroll-up": "tz_up", "on-scroll-down": "tz_down" }
+  },
+  "clock#date": {
+    "interval": 60,
+    "format": "<span color='#7a85a6'>{:%a %e %b %Y}</span>",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "year",
+      "mode-mon-col": 2,
+      "weeks-pos": "right",
+      "format": {
+        "months": "<span color='#7a85a6'><b>{}</b></span>",
+        "days": "<span color='#e8f0f8'><b>{}</b></span>",
+        "weeks": "<span color='#4d5772'><b>W{}</b></span>",
+        "weekdays": "<span color='#7a85a6'><b>{}</b></span>",
+        "today": "<span color='#e0a868'><b><u>{}</u></b></span>"
+      }
+    },
+    "actions": { "on-click-right": "mode", "on-scroll-up": "shift_up", "on-scroll-down": "shift_down" }
+  },
+  "tray": { "spacing": 12 }
+}

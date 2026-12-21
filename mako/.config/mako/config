@@ -1,0 +1,23 @@
+font=monospace 11
+anchor=top-right
+margin=10
+padding=10
+width=360
+border-size=2
+border-radius=0
+icons=1
+max-icon-size=32
+default-timeout=6000
+ignore-timeout=0
+
+background-color=#05060a
+text-color=#e8f0f8
+border-color=#2b344d
+progress-color=over #2b344d
+
+[urgency=low]
+text-color=#7a85a6
+
+[urgency=critical]
+border-color=#e05a6a
+default-timeout=0

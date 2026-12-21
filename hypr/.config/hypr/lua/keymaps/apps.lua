@@ -32,17 +32,6 @@ local keymaps      = {
 	},
 
 	{
-		name = "Wallpaper picker",
-		keymap = "SUPER + B",
-		action = hl.exec("qs ipc call wallpaper toggle")
-	},
-	{
-		name = "Restart quickshell",
-		keymap = "SUPER + SHIFT + W",
-		action = hl.exec("pkill -x quickshell; quickshell &")
-	},
-
-	{
 		name = "Lock screen",
 		keymap = "ALT + CTRL + L",
 		action = hl.exec("pidof hyprlock || hyprlock")

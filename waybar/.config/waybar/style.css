@@ -1,0 +1,46 @@
+* {
+  border: none;
+  border-radius: 0;
+  font-family: monospace;
+  font-size: 13px;
+  min-height: 28px;
+}
+
+/* Colors */
+window#waybar {
+  background: #000000;
+  color: #7a85a6;
+}
+#workspaces button {
+  color: #4d5772;
+}
+#workspaces button.active {
+  color: #10ed8d;
+}
+#workspaces button.urgent {
+  color: #05060a;
+  background: #e05a6a;
+}
+#battery.critical {
+  color: #e05a6a;
+}
+#clock {
+  color: #e8f0f8;
+}
+
+/* Spacing */
+#workspaces button {
+  padding: 0 5px;
+}
+#workspaces button label {
+  font-size: 14px;
+}
+#wireplumber,
+#network,
+#battery,
+#clock,
+#tray {
+  margin: 0 6px;
+}
+
+#custom-recording { color: #e05a6a; margin: 0 6px; }
