@@ -7,7 +7,7 @@ return {
 		config = function()
 			require('nvim-treesitter').setup()
 
-			local want = { "c", "c_sharp", "bash", "regex", "javascript", "typescript", "lua", "vim", "vimdoc", "query",
+			local want = { "c", "c_sharp", "bash", "regex", "javascript", "typescript", "tsx", "vue", "lua", "vim", "vimdoc", "query",
 				"markdown", "markdown_inline", "kotlin", "rust", "toml", "typst" }
 			local have = require('nvim-treesitter.config').get_installed()
 			local todo = vim.iter(want):filter(function(p)
