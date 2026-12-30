@@ -48,6 +48,7 @@ if status is-interactive
     alias gd "git diff"
     alias ll "ls -lA"
     alias dc "docker compose"
+    alias logout "hyprctl dispatch 'hl.dsp.exit()'"
 
 
     starship init fish | source
