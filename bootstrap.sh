@@ -2,11 +2,8 @@
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
 
-sudo pacman -S --needed - < packages/pacman.txt
-command -v paru >/dev/null && paru -S --needed - < packages/aur.txt
-
-# tmux.conf loads tpm from ~/.tmux, not ~/.config/tmux.
-[ -d ~/.tmux/plugins/tpm ] || git clone --depth=1 https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+# Packages are not installed here: git, stow, fish, pipewire, wireplumber,
+# networkmanager and bluez have to be in place first.
 
 stow --restow --target="$HOME" anki claude fastfetch fish herdr hypr kitty nvim \
 	rofi waybar mako scripts tmux yazi
