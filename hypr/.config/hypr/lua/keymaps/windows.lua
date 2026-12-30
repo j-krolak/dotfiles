@@ -78,11 +78,9 @@ local keymaps = {
 
 }
 
--- TODO: make resing windows work
--- no typed hl.dsp helper for resizeactive yet
 bind.extend(keymaps,
-	bind.dual("Resize active window +40", "K", hl.dsp.window.resize({ x = 100, y = 40 }), { repeating = true }))
+	bind.dual("Widen window", "K", hl.dsp.window.resize({ x = 40, y = 0, relative = true }), { repeating = true }))
 bind.extend(keymaps,
-	bind.dual("Resize active window -40", "J", hl.dsp.window.resize({ x = -40, y = 0 }), { repeating = true }))
+	bind.dual("Narrow window", "J", hl.dsp.window.resize({ x = -40, y = 0, relative = true }), { repeating = true }))
 
 return keymaps

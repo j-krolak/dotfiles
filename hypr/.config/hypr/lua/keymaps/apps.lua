@@ -37,11 +37,15 @@ local keymaps      = {
 		action = hl.exec("pidof hyprlock || hyprlock")
 	},
 	{
-		name = "Power menu",
-		keymap = "ALT + CTRL + DELETE",
-		action = hl.exec("~/.local/bin/powermenu.sh")
+		name = "Toggle voxtype dictation",
+		keymap = "ALT + SHIFT + D",
+		action = hl.exec("voxtype record toggle")
 	},
-
+	{
+		name = "Toggle wayscriber",
+		keymap = "SUPER + W",
+		action = hl.exec("wayscriber --daemon-toggle")
+	},
 }
 
 for key, program in pairs(appLaunchers) do

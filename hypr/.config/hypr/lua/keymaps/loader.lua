@@ -9,10 +9,8 @@ local sections = {
 	{ label = "Windows",     keymaps = require("lua.keymaps.windows") },
 	{ label = "Workspaces",  keymaps = require("lua.keymaps.workspaces") },
 	{ label = "Media",       keymaps = require("lua.keymaps.media") },
-	{ label = "Voxtype",     keymaps = require("lua.keymaps.voxtype") },
 	{ label = "Screenshots", keymaps = require("lua.keymaps.screenshots") },
 	{ label = "Modes",       keymaps = require("lua.keymaps.modes") },
-	{ label = "Wayscriber",  keymaps = require("lua.keymaps.wayscriber") },
 }
 
 local entries = {}

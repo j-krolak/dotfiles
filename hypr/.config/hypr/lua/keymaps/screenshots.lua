@@ -10,11 +10,6 @@ return {
 		action = hl.exec('~/.config/hypr/scripts/screenshot_area.sh')
 	},
 	{
-		name = "Screenshot area with filename label, to clipboard",
-		keymap = "ALT + SHIFT + S",
-		action = hl.exec('~/.config/hypr/scripts/screenshot_annotated.sh')
-	},
-	{
 		name = "Screenshot focused monitor, to clipboard",
 		keymap = "ALT + CTRL + S",
 		action = hl.exec('~/.config/hypr/scripts/screenshot_screen.sh')

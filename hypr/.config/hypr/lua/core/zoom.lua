@@ -1,9 +1,5 @@
 -- The magnifier: Hyprland's cursor:zoom_factor, driven as a ramp rather than in
 -- steps, plus the choice of how its camera pans.
---
--- Deliberately independent of both minimal and presenting mode. Nudging the zoom
--- shouldn't tear the bar away mid-task, and presenting shouldn't force a zoom
--- level on you - the modes are their own shortcuts.
 
 local M = {}
 
@@ -41,8 +37,6 @@ local function applyCameraMode()
 		zoom_rigid           = smooth,
 	} })
 end
-
-function M.is_zoomed() return target > 1 end
 
 function M.set(factor)
 	target = math.max(1, math.min(ZOOM_MAX, factor))
