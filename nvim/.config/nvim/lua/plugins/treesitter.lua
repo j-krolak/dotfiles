@@ -5,16 +5,12 @@ return {
 
 		lazy = false,
 		config = function()
-			require('nvim-treesitter').setup()
-
-			local want = { "c", "c_sharp", "bash", "regex", "javascript", "typescript", "tsx", "vue", "lua", "vim", "vimdoc", "query",
-				"markdown", "markdown_inline", "kotlin", "rust", "toml", "typst" }
-			local have = require('nvim-treesitter.config').get_installed()
-			local todo = vim.iter(want):filter(function(p)
-				return not vim.tbl_contains(have, p)
-			end):totable()
-			require('nvim-treesitter').install(todo)
-			vim.treesitter.language.register("c_sharp", { "cs", "csharp" })
+			-- skips parsers that are already installed
+			require('nvim-treesitter').install({
+				"bash", "c", "c_sharp", "css", "fish", "html", "javascript", "json", "kotlin", "lua",
+				"markdown", "markdown_inline", "query", "regex", "rust", "toml", "tsx", "typescript",
+				"typst", "vim", "vimdoc", "vue", "yaml",
+			})
 
 			vim.api.nvim_create_autocmd('FileType', {
 				callback = function()

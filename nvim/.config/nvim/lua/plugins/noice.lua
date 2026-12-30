@@ -4,13 +4,12 @@ return { {
   dependencies = { "folke/snacks.nvim" },
   opts = {
     views = {
-      cmdline_popup = { border = { style = "single" } },
-      confirm = { border = { style = "single" } },
-      popup = { border = { style = "single" } },
-      hover = { border = { style = "single" } },
-    },
-    presets = {
-      lsp_doc_border = true
+      -- no border, and the same colours as every other float
+      cmdline_popup = {
+        border = { style = "none", padding = { 1, 2 } },
+        win_options = { winhighlight = { Normal = "NormalFloat", FloatBorder = "FloatBorder" } },
+      },
+      confirm = { border = { style = "none", padding = { 1, 2 } } },
     },
     routes = {
       {

@@ -6,25 +6,15 @@ return {
       on_attach = function(bufnr)
         local gs = package.loaded.gitsigns
 
-        local function hunk(direction, diff_key, opts)
+        local function hunk(direction, diff_key)
           return function()
             if vim.wo.diff then
               vim.cmd.normal({ diff_key, bang = true })
             else
-              gs.nav_hunk(direction, opts)
+              gs.nav_hunk(direction)
             end
           end
         end
-        local next_hunk, prev_hunk = hunk('next', ']c'), hunk('prev', '[c')
-
-        vim.keymap.set('n', ']h', next_hunk, { buffer = bufnr, desc = 'Next git hunk' })
-        vim.keymap.set('n', '[h', prev_hunk, { buffer = bufnr, desc = 'Previous git hunk' })
-        vim.keymap.set('n', '<leader>]c', next_hunk, { buffer = bufnr, desc = 'Next git hunk' })
-        vim.keymap.set('n', '<leader>[c', prev_hunk, { buffer = bufnr, desc = 'Previous git hunk' })
-        vim.keymap.set('n', ']<End>', hunk('next', ']c', { preview = true }),
-          { buffer = bufnr, desc = 'Next git hunk (preview)' })
-        vim.keymap.set('n', '[<Home>', hunk('prev', '[c', { preview = true }),
-          { buffer = bufnr, desc = 'Previous git hunk (preview)' })
 
         local function map(mode, lhs, rhs, desc)
           vim.keymap.set(mode, lhs, rhs, { buffer = bufnr, desc = desc })
@@ -33,6 +23,8 @@ return {
           return { vim.fn.line('.'), vim.fn.line('v') }
         end
 
+        map('n', ']h', hunk('next', ']c'), 'Next git hunk')
+        map('n', '[h', hunk('prev', '[c'), 'Previous git hunk')
         map('n', '<leader>gD', function()
           if vim.wo.diff then
             vim.cmd('diffoff!')
@@ -58,7 +50,6 @@ return {
   },
   {
     "esmuellert/codediff.nvim",
-    -- dir = "~/projects/open-source/codediff.nvim",
     cmd = "CodeDiff",
     keys = {
       {
@@ -81,7 +72,7 @@ return {
         desc = "CodeDiff: toggle",
       },
       { "<leader>gh", "<cmd>CodeDiff history %<cr>",                            desc = "CodeDiff: file history" },
-      { "<leader>gh", ":CodeDiff history<cr>",                                  mode = "x",                     desc = "CodeDiff: history of selected lines" },
+      { "<leader>gh", ":CodeDiff history<cr>",                                  mode = "x",                                           desc = "CodeDiff: history of selected lines" },
       { "<leader>gH", "<cmd>CodeDiff history origin/main...HEAD --reverse<cr>", desc = "CodeDiff: branch history (origin/main..HEAD)" },
     },
     opts = {
@@ -99,4 +90,24 @@ return {
       },
     },
   },
+  {
+    "georgeguimaraes/review.nvim",
+    dir = "/home/jakub/projects/review.nvim",
+    version = "*",
+    dependencies = {
+      "esmuellert/codediff.nvim",
+      "MunifTanjim/nui.nvim",
+    },
+    event = "VeryLazy",
+    keys = {
+      { "<leader>rr", "<cmd>Review<cr>",         desc = "Review working tree" },
+      { "<leader>rc", "<cmd>Review commits<cr>", desc = "Review commits" },
+      { "<leader>rb", "<cmd>Review branch<cr>",  desc = "Review branch" },
+      { "<leader>ra", ":Review note<cr>",        mode = { "n", "v" },            desc = "Review: note here" },
+      { "<leader>re", "<cmd>Review edit<cr>",    desc = "Review: edit comment" },
+      { "<leader>rd", "<cmd>Review delete<cr>",  desc = "Review: delete comment" },
+      { "<leader>rx", "<cmd>Review export<cr>",  desc = "Review: export" },
+    },
+    opts = {},
+  }
 }

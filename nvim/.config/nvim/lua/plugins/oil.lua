@@ -24,9 +24,6 @@ return {
         end,
       },
     },
-    float = {
-      border = "single",
-    },
     columns = { "icon", "permissions" },
     default_file_explorer = true,
     delete_to_trash = true,

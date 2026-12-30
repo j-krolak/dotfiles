@@ -10,7 +10,6 @@ vim.opt.wrap = false
 vim.opt.fillchars:append({ diff = " " })
 
 vim.o.cursorline = true
-vim.o.winborder = "single"
 
 vim.opt.title = true
 vim.opt.splitright = true

@@ -1,55 +1,17 @@
 return {
   "nvim-neo-tree/neo-tree.nvim",
   branch = "v3.x",
-  cmd = { "Neotree", "NeotreeDotnet", "NeotreeDotnetToggle", "NeotreeDotnetPanelToggle" },
+  cmd = "Neotree",
   keys = {
-    {
-      "<leader>e",
-      function()
-        require("neo-tree-dotnet").toggle_panel()
-      end,
-      desc = "Toggle Neo-tree panel (remember view)",
-    },
-    {
-      "<leader>E",
-      function()
-        require("neo-tree-dotnet").toggle()
-      end,
-      desc = "Neo-tree: files / .NET solution",
-    },
+    { "<leader>e", "<cmd>Neotree toggle<cr>", desc = "Toggle Neo-tree" },
   },
   dependencies = {
     "nvim-lua/plenary.nvim",
     "nvim-tree/nvim-web-devicons",
     "MunifTanjim/nui.nvim",
-    {
-      dir = vim.fn.stdpath("config") .. "/plugins/neo-tree-dotnet.nvim",
-      name = "neo-tree-dotnet.nvim",
-    },
   },
   config = function()
     require("neo-tree").setup({
-      sources = { "filesystem", "buffers", "git_status", "dotnet_solution" },
-      commands = {
-        toggle_dotnet_view = function()
-          require("neo-tree-dotnet").toggle()
-        end,
-      },
-      source_selector = {
-        winbar = true,
-        sources = {
-          { source = "filesystem",      display_name = " Files " },
-          { source = "dotnet_solution", display_name = " Solution " },
-        },
-      },
-      dotnet_solution = {
-        project_files = "filesystem",
-        follow_current_file = { enabled = true },
-        window = {
-          position = "right",
-          mappings = { ["<Tab>"] = "toggle_dotnet_view" },
-        },
-      },
       default_component_configs = {
         file_size = { enabled = false },
         last_modified = { enabled = false },
@@ -69,7 +31,6 @@ return {
           position = "right",
           mappings = {
             ["R"] = "easy_dotnet_new_item",
-            ["<Tab>"] = "toggle_dotnet_view",
           },
         },
 
