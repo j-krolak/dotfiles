@@ -3,9 +3,14 @@
   "position": "top",
   "reload_style_on_change": true,
 
-  "modules-left": ["privacy", "custom/recording", "group/network"],
+  "modules-left": ["custom/logo", "privacy", "custom/recording", "group/network"],
   "modules-center": ["group/taskbar"],
   "modules-right": ["group/hardware", "group/resources", "backlight", "group/audio", "pulseaudio#mic", "battery", "group/clock", "tray"],
+
+  "custom/logo": {
+    "format": "󰣇",
+    "tooltip": false
+  },
 
   "privacy": {
     "icon-size": 14,
