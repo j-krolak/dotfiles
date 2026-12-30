@@ -18,9 +18,6 @@ set -gx HSA_OVERRIDE_GFX_VERSION 11.0.0
 # pnpm
 set -gx PNPM_HOME $HOME/.local/share/pnpm
 
-# bun
-set -gx BUN_INSTALL $HOME/.bun
-
 # fish_add_path skips directories that don't exist and never duplicates entries.
 fish_add_path -g /usr/local/bin $HOME/.local/bin
 fish_add_path -g $HOME/.cargo/bin $HOME/.bend/bin $BUN_INSTALL/bin $PNPM_HOME
@@ -42,13 +39,16 @@ if status is-interactive
 
     alias v nvim
 
+    
     alias g git
+    alias ga "git add"
     alias gc "git commit -m"
-    alias gst "git status"
+    alias gs "git status"
+    alias gl "git log"
     alias gd "git diff"
-    alias lg lazygit
-
+    alias ll "ls -lA"
     alias dc "docker compose"
+
 
     starship init fish | source
 
