@@ -9,34 +9,35 @@
 /* Colors */
 window#waybar {
   background: #000000;
-  color: #7a85a6;
+  color: #939293;
 }
 #workspaces button {
-  color: #4d5772;
+  color: #5b595c;
 }
 #workspaces button.active {
-  color: #10ed8d;
+  color: #ffd866;
 }
 #workspaces button.urgent {
-  color: #05060a;
-  background: #e05a6a;
+  color: #191919;
+  background: #ff6188;
 }
 
 #clock {
-  color: #e8f0f8;
+  color: #fcfcfa;
 }
 #cpu.warning,
 #battery.warning {
-  color: #e0a868;
+  color: #fc9867;
 }
 #cpu.critical,
 #temperature.critical,
 #battery.critical,
+#wireplumber.muted,
 #pulseaudio.source-muted {
-  color: #e05a6a;
+  color: #ff6188;
 }
 #battery.charging {
-  color: #48b878;
+  color: #a9dc76;
 }
 
 /* Spacing */
@@ -61,5 +62,7 @@ window#waybar {
   margin: 0 6px;
 }
 
-#custom-recording { color: #e05a6a; margin: 0 6px; }
-#custom-logo { color: #e8f0f8; font-size: 16px; margin: 0 6px 0 10px; }
+#custom-recording { color: #ff6188; margin: 0 6px; }
+#custom-media { color: #fcfcfa; margin-left: 6px; }
+#custom-media-rest { color: #fcfcfa; }
+#media { margin-right: 6px; }

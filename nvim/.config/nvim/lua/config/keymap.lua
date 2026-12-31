@@ -1,5 +1,4 @@
 vim.keymap.set("n", "<Esc>", "<cmd>nohl<CR>", { desc = "Remove highlight" })
-vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { desc = "Rename symbol" })
 
 vim.diagnostic.config({
   virtual_text = false, -- tiny-inline-diagnostic shows them on the cursor line

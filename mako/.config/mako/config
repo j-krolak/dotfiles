@@ -10,14 +10,14 @@ max-icon-size=32
 default-timeout=6000
 ignore-timeout=0
 
-background-color=#05060a
-text-color=#e8f0f8
-border-color=#2b344d
-progress-color=over #2b344d
+background-color=#191919
+text-color=#fcfcfa
+border-color=#5b595c
+progress-color=over #5b595c
 
 [urgency=low]
-text-color=#7a85a6
+text-color=#939293
 
 [urgency=critical]
-border-color=#e05a6a
+border-color=#ff6188
 default-timeout=0

@@ -10,7 +10,7 @@ return {
       { "<leader>f", group = "find" },
       { "<leader>g", group = "git" },
       { "<leader>m", group = "markview" },
-      { "<leader>r", group = "review / rename" },
+      { "<leader>r", group = "review" },
       { "<leader>s", group = "session" },
       { "<leader>t", group = "tab" },
       { "<leader>u", group = "ui" },

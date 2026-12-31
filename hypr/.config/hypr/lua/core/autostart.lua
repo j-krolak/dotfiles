@@ -6,8 +6,8 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("dbus-update-activation-environment --all")
   hl.exec_cmd("gnome-keyring-daemon --start --components=secrets")
   hl.exec_cmd("awww-daemon")
-  -- Not in git; put your own image at ~/.config/hypr/wallpaper.jpg
-  hl.exec_cmd("sleep 1; awww img ~/.config/hypr/wallpaper.jpg")
+  -- Not in git; put your own image at ~/.config/hypr/wallpaper.png
+  hl.exec_cmd("sleep 1; awww img ~/.config/hypr/wallpaper.png")
   hl.exec_cmd("voxtype daemon")
   hl.exec_cmd("hypridle")
   hl.exec_cmd("mako")

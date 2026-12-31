@@ -17,6 +17,8 @@ return {
           NormalFloat = { bg = float, fg = c.editor.foreground },
           FloatBorder = { bg = float, fg = c.base.dimmed3 },
           FloatTitle = { bg = float, fg = c.base.yellow, bold = true },
+          -- links to Normal, which leaves editor-coloured boxes inside the float
+          CodeDiffHelpDesc = { fg = c.editor.foreground },
           -- grey on grey by default
           PmenuSel = { bg = c.base.dimmed4, bold = true },
           BlinkCmpLabel = { fg = c.base.dimmed1 },
@@ -26,7 +28,7 @@ return {
           SnacksIndent = { fg = c.base.dimmed4 },
           -- picker: https://github.com/loctvl842/monokai-pro.nvim/issues/143
           SnacksPicker = { bg = c.editor.background, fg = c.base.dimmed1 },
-          SnacksPickerBorder = { bg = c.editor.background, fg = c.tab.unfocusedActiveBorder },
+          SnacksPickerBorder = { bg = c.editor.background, fg = c.base.yellow },
           SnacksPickerTitle = { bg = c.editor.background, fg = c.base.yellow, bold = true },
           -- the picker's outer box takes its title from SnacksTitle, not SnacksPickerTitle
           SnacksTitle = { link = "SnacksPickerTitle" },

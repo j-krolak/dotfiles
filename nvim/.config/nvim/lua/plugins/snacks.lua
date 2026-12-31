@@ -44,11 +44,10 @@ return {
       preset = {
         header = header,
         keys = {
-          { icon = " ", key = "f", desc = "Find file",       action = pick("files", { hidden = true }) },
-          { icon = " ", key = "g", desc = "Grep",            action = pick("grep", { hidden = true }) },
-          { icon = " ", key = "r", desc = "Recent files",    action = pick("recent") },
+          { icon = " ", key = "f", desc = "Find file", action = pick("files", { hidden = true }) },
+          { icon = " ", key = "r", desc = "Recent files", action = pick("recent") },
           { icon = " ", key = "s", desc = "Restore session", section = "session" },
-          { icon = " ", key = "q", desc = "Quit",            action = ":qa" },
+          { icon = " ", key = "q", desc = "Quit", action = ":qa" },
         },
       },
       sections = {
@@ -75,8 +74,9 @@ return {
     styles = {
       zen = {
         width = 120,
-        backdrop = { transparent = true },
         wo = { signcolumn = "no", number = false },
+        -- solid: the see-through backdrop renders as an offset grey block under tmux
+        backdrop = { transparent = false, bg = "#191919" },
       },
       -- no backdrop: it renders as an offset grey block under tmux
       float_term = {
@@ -87,7 +87,7 @@ return {
         border = "rounded",
         wo = {
           winbar = "",
-          statuscolumn = " ", -- left padding
+          statuscolumn = " ",                                                 -- left padding
           winhighlight = "NormalFloat:Normal,FloatBorder:SnacksPickerBorder", -- same look as the picker
         },
       },

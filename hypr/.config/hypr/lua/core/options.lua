@@ -4,18 +4,18 @@ hl.config({
   },
 
   general = {
-    gaps_in       = 0,
-    gaps_out      = 0,
-    border_size   = 1,
+    gaps_in     = 0,
+    gaps_out    = 0,
+    border_size = 0,
 
-    col           = {
+    col         = {
       active_border   = "rgb(2b344d)",
       inactive_border = "rgb(232426)",
     },
   },
 
   decoration = {
-    inactive_opacity = 0.85,
+    inactive_opacity = 0.95,
     rounding         = 0,
     blur             = {
       enabled = true,

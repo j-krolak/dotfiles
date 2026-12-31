@@ -3,14 +3,9 @@
   "position": "top",
   "reload_style_on_change": true,
 
-  "modules-left": ["custom/logo", "privacy", "custom/recording", "group/network"],
+  "modules-left": ["group/media", "privacy", "custom/recording", "group/network"],
   "modules-center": ["group/taskbar"],
   "modules-right": ["group/hardware", "group/resources", "backlight", "group/audio", "pulseaudio#mic", "battery", "group/clock", "tray"],
-
-  "custom/logo": {
-    "format": "󰣇",
-    "tooltip": false
-  },
 
   "privacy": {
     "icon-size": 14,
@@ -29,6 +24,22 @@
     "on-click": "~/.config/hypr/scripts/stop_recording.sh"
   },
 
+  "group/media": {
+    "orientation": "horizontal",
+    "modules": ["custom/media", "custom/media-rest"],
+    "drawer": { "transition-left-to-right": true }
+  },
+  "custom/media": {
+    "exec": "~/.config/waybar/media.sh head",
+    "interval": 1,
+    "on-click": "playerctl play-pause"
+  },
+  "custom/media-rest": {
+    "exec": "~/.config/waybar/media.sh rest",
+    "interval": 1,
+    "on-click": "playerctl play-pause"
+  },
+
   "group/taskbar": {
     "orientation": "horizontal",
     "modules": ["hyprland/window", "hyprland/workspaces"],
@@ -43,7 +54,7 @@
     }
   },
 
-  "hyprland/window": { "max-length": 120 },
+  "hyprland/window": { "max-length": 60 },
   "group/hardware": {
     "orientation": "horizontal",
     "modules": ["cpu", "temperature"],
@@ -86,20 +97,20 @@
     "format-source-muted": "MIC MUTE",
     "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
   },
-  "wireplumber": { "format": "VOL {volume}%", "format-muted": "MUTE" },
+  "wireplumber": { "format": "VOL {volume}%", "format-muted": "VOL MUTE", "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle" },
   "group/network": {
     "orientation": "horizontal",
     "modules": ["network#connection", "network#stats"],
     "drawer": { "transition-left-to-right": true }
   },
   "network#connection": {
-    "format-wifi": "{essid} <span color='#7a85a6'>{ipaddr}/{cidr}</span>",
-    "format-ethernet": "ETH {ipaddr}/<span color='#7a85a6'>{cidr}</span>",
+    "format-wifi": "{essid} <span color='#939293'>{ipaddr}/{cidr}</span>",
+    "format-ethernet": "ETH {ipaddr}/<span color='#939293'>{cidr}</span>",
     "format-disconnected": "OFF",
     "tooltip-format": "{ifname} via {gwaddr}"
   },
   "network#stats": {
-    "format": "DWN {bandwidthDownBytes} <span color='#7a85a6'>{bandwidthUpBytes}</span>"
+    "format": "DWN {bandwidthDownBytes} <span color='#939293'>{bandwidthUpBytes}</span>"
   },
   "battery": {
     "format": "BAT {capacity}%",
@@ -113,25 +124,25 @@
   },
   "clock#time": {
     "interval": 60,
-    "format": "{0:%H:%M} <span color='#7a85a6'>{0:%Z}</span>",
+    "format": "{0:%H:%M} <span color='#939293'>{0:%Z}</span>",
     "timezones": ["", "Etc/UTC", "America/New_York", "Asia/Tokyo"],
     "tooltip-format": "{tz_list}",
     "actions": { "on-scroll-up": "tz_up", "on-scroll-down": "tz_down" }
   },
   "clock#date": {
     "interval": 60,
-    "format": "<span color='#7a85a6'>{:%a %e %b %Y}</span>",
+    "format": "<span color='#939293'>{:%a %e %b %Y}</span>",
     "tooltip-format": "<tt>{calendar}</tt>",
     "calendar": {
       "mode": "year",
       "mode-mon-col": 2,
       "weeks-pos": "right",
       "format": {
-        "months": "<span color='#7a85a6'><b>{}</b></span>",
-        "days": "<span color='#e8f0f8'><b>{}</b></span>",
-        "weeks": "<span color='#4d5772'><b>W{}</b></span>",
-        "weekdays": "<span color='#7a85a6'><b>{}</b></span>",
-        "today": "<span color='#e0a868'><b><u>{}</u></b></span>"
+        "months": "<span color='#939293'><b>{}</b></span>",
+        "days": "<span color='#fcfcfa'><b>{}</b></span>",
+        "weeks": "<span color='#5b595c'><b>W{}</b></span>",
+        "weekdays": "<span color='#939293'><b>{}</b></span>",
+        "today": "<span color='#ffd866'><b><u>{}</u></b></span>"
       }
     },
     "actions": { "on-click-right": "mode", "on-scroll-up": "shift_up", "on-scroll-down": "shift_down" }

@@ -92,7 +92,7 @@ return {
   },
   {
     "georgeguimaraes/review.nvim",
-    dir = "/home/jakub/projects/review.nvim",
+    -- dir = "/home/jakub/projects/review.nvim",
     version = "*",
     dependencies = {
       "esmuellert/codediff.nvim",
@@ -108,6 +108,20 @@ return {
       { "<leader>rd", "<cmd>Review delete<cr>",  desc = "Review: delete comment" },
       { "<leader>rx", "<cmd>Review export<cr>",  desc = "Review: export" },
     },
+    config = function(_, opts)
+      require("review").setup(opts)
+      -- the comment popup hardcodes the editor background inside a float-coloured border
+      local popup = require("review.popup")
+      local open = popup.open
+      popup.open = function(...)
+        open(...)
+        for _, win in ipairs(vim.api.nvim_list_wins()) do
+          if vim.wo[win].winhighlight == "Normal:Normal,FloatBorder:FloatBorder" then
+            vim.wo[win].winhighlight = "Normal:NormalFloat,FloatBorder:FloatBorder"
+          end
+        end
+      end
+    end,
     opts = {},
   }
 }
